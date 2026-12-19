@@ -1,0 +1,1 @@
+"""Twitch source adapter."""

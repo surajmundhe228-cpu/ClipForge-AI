@@ -1,0 +1,13 @@
+{
+  "name": "clipforge-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClipForge AI - local, free, no-login video clipping app.",
+  "scripts": {
+    "dev:backend": "python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "python -m pip install -r requirements.txt"
+  }
+}

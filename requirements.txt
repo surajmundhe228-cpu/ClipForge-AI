@@ -1,0 +1,29 @@
+# ClipForge AI - core (free, local) dependencies
+# Create venv: python -m venv .venv --system-site-packages
+# Then: .venv/Scripts/python -m pip install -r requirements.txt
+
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.11.7
+python-multipart==0.0.36
+httpx==0.28.1
+requests==2.32.5
+
+# Speech to text
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+
+# Video / audio
+numpy==2.2.6
+scipy==1.16.1
+opencv-python==4.12.0.88
+Pillow==11.3.0
+scenedetect==0.7.4
+static-ffmpeg==3.0
+yt-dlp==2026.12.12
+
+# Torch (CPU build). If you have a CUDA GPU, install the matching torch build instead.
+torch==2.8.0
+torchvision==0.23.0
+av==19.1.0
+tqdm==4.67.1

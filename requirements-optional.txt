@@ -1,0 +1,15 @@
+# Optional features (free, local). Install only if you want them.
+# These are NOT required; ClipForge AI runs with fallbacks when they are missing.
+
+# Richer audio event classification
+transformers>=4.40
+torch>=2.0  # already in core
+
+# Speaker diarization (needs a Hugging Face token in settings or env)
+pyannote.audio>=3.1
+
+# Better face detection / pose (optional)
+mediapipe>=0.10
+
+# Local LLM client (Ollama is a separate app, not a pip package)
+# Install Ollama from https://ollama.com and run: ollama pull llama3.2:3b

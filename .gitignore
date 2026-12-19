@@ -1,0 +1,92 @@
+# ClipForge AI - Git exclusions
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+
+# Node.js, Next.js and frontend build output
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+next-env.d.ts
+*.tsbuildinfo
+.eslintcache
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets.json
+credentials.json
+client_secret*.json
+token.json
+.netrc
+npm-debug.log*
+
+# Local runtime data: uploads, private videos, rendered clips, cache and database
+storage/
+output/
+temp/
+logs/
+*.log
+
+# Downloaded AI models and model caches
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.ckpt
+.cache/
+huggingface/
+
+# Test and coverage output
+test-results/
+playwright-report/
+coverage/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local tool state
+.freebuff/
