@@ -173,9 +173,17 @@ def _build_command(
         parts.append("[vlayout]format=yuv420p[vout];")
 
     if has_audio and abase:
-        parts.append(f"[{abase}]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout];")
+        # Always deliver stereo 48 kHz audio; FFmpeg 5.x fails to negotiate a
+        # channel layout for mono sources without an explicit stereo format.
+        parts.append(
+            f"[{abase}]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000:ochl=stereo,"
+            f"aformat=sample_fmts=fltp:channel_layouts=stereo[aout];"
+        )
     elif silence_input:
-        parts.append(f"[1:a]atrim=duration={timeline.duration:.3f},asetpts=PTS-STARTPTS,aresample=48000[aout];")
+        parts.append(
+            f"[1:a]atrim=duration={timeline.duration:.3f},asetpts=PTS-STARTPTS,aresample=48000:ochl=stereo,"
+            f"aformat=sample_fmts=fltp:channel_layouts=stereo[aout];"
+        )
     else:
         raise RenderError("Could not build the audio path for this clip.")
 
