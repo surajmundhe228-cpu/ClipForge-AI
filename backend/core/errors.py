@@ -17,7 +17,8 @@ class ClipForgeError(Exception):
         if self.hint:
             data["hint"] = self.hint
         if self.details:
-            data["details"] = self.details[:1000]
+            # FFmpeg and model errors put the useful line at the end.
+            data["details"] = self.details[-1800:]
         return data
 
 

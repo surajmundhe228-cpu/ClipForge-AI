@@ -505,6 +505,7 @@ def run_pipeline(job_id: str) -> None:
                 set_render_progress((i + 1) / total, f"Clip {i + 1} of {total} rendered at {render_result['width']}x{render_result['height']}")
             except RenderError as exc:
                 logger.exception("Render failed for clip %s of job %s", i + 1, job_id)
+                logger.error("Render error details for clip %s: %s", i + 1, exc.details)
                 render_failures.append({"clip_index": i + 1, "title": candidate.title, "message": exc.message, "details": exc.details})
                 try:
                     final_path.unlink(missing_ok=True)
