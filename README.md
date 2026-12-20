@@ -137,6 +137,9 @@ ClipForge-AI/
 |-- package.json                 Root convenience scripts
 |-- Dockerfile.backend           Optional backend container image
 |-- docker-compose.yml           Optional backend + frontend containers
+|-- render.yaml                  Render Blueprint for the cloud deployment
+|-- requirements-render.txt      Linux CPU dependencies for Render
+|-- .python-version              Pins Python 3.12 for Render
 |
 |-- backend/
 |   |-- main.py                  FastAPI app, CORS, error handlers
@@ -364,6 +367,87 @@ npm start
 ```
 
 The frontend listens on `127.0.0.1:3000` in both modes.
+
+---
+
+## Render deployment (public cloud URL)
+
+ClipForge AI can also run on [Render](https://render.com) as two free web services:
+a Next.js frontend and a FastAPI backend. The local Windows setup above stays the
+same; Render uses its own configuration files.
+
+- **Frontend:** <https://clipforge-ai-frontend.onrender.com>
+- **Backend:** <https://clipforge-ai-backend.onrender.com>
+- **Backend health check:** <https://clipforge-ai-backend.onrender.com/api/health>
+
+### Files used for Render
+
+| File | Purpose |
+| --- | --- |
+| `render.yaml` | Blueprint for both free web services, build commands, start commands and non-secret environment variables |
+| `requirements-render.txt` | Linux CPU dependencies without PyTorch/torchvision, using `opencv-python-headless` |
+| `.python-version` | Pins Python 3.12 (required by `av==19.1.0`) |
+| `frontend/start-render.mjs` | Starts `next start` on `0.0.0.0` and the `PORT` that Render provides |
+
+### Service configuration
+
+| Setting | Backend | Frontend |
+| --- | --- | --- |
+| Service type | Web Service | Web Service |
+| Runtime | Python 3.12 | Node.js 22.19 |
+| Plan / region | Free / Oregon | Free / Oregon |
+| Root directory | `.` | `frontend` |
+| Build command | `pip install --no-cache-dir -r requirements-render.txt`, then download the FFmpeg binaries and the `tiny` Whisper model | `npm ci && npm run build` |
+| Start command | `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` | `npm run start:render` |
+| Health check | `/api/health` | `/` |
+
+No API key, token or secret is needed. The Render settings use only non-sensitive
+environment variables:
+
+| Variable | Service | Value |
+| --- | --- | --- |
+| `CLIPFORGE_STORAGE_DIR` | Backend | `/tmp/clipforge/storage` |
+| `CLIPFORGE_OUTPUT_DIR` | Backend | `/tmp/clipforge/output` |
+| `CLIPFORGE_TEMP_DIR` | Backend | `/tmp/clipforge/temp` |
+| `CLIPFORGE_DB` | Backend | `/tmp/clipforge/storage/clipforge.db` |
+| `CLIPFORGE_FRONTEND_URL` | Backend | `https://clipforge-ai-frontend.onrender.com` (comma-separated list also works) |
+| `CLIPFORGE_ALLOW_LOCAL_URLS` | Backend | `0` |
+| `CLIPFORGE_DEFAULT_WHISPER_MODEL` | Backend | `tiny` |
+| `CLIPFORGE_DEFAULT_PROCESSING_QUALITY` | Backend | `fast` |
+| `CLIPFORGE_DEFAULT_EXPORT_MODE` | Backend | `vertical_720` |
+| `NEXT_PUBLIC_API_URL` | Frontend | `https://clipforge-ai-backend.onrender.com` |
+| `NODE_VERSION` | Frontend | `22.19.0` |
+
+`CLIPFORGE_FRONTEND_URL` controls CORS on the backend. Add a custom domain to the
+comma-separated list if you connect one. `NEXT_PUBLIC_API_URL` is read when the
+frontend is built, so change it and redeploy the frontend if the backend URL changes.
+
+### Render free-tier limits
+
+Free Render services have 0.1 CPU, 512 MB RAM and a filesystem that resets on every
+spin-down, restart and deploy. They also spin down after 15 minutes without inbound
+traffic and take about one minute to wake. The workspace has 750 free instance hours
+per month shared by all free web services. Background workers and persistent disks
+are not available on the free plan.
+
+Because of these limits:
+
+- Uploaded videos, the SQLite database, caches and rendered clips are stored under
+  `/tmp/clipforge` and are lost when the backend restarts or spins down. Download
+  clips and ZIP files in the same session that created them.
+- A job runs in a background thread inside the backend web service. Keep the job
+  page open while it processes so the polling requests keep the service awake.
+- The default Whisper model is `tiny`, the fast preset and 720p vertical export to
+  reduce memory and CPU use. You can change settings per job, but larger models and
+  1080p renders need more RAM and time.
+- PyTorch, Transformers, MediaPipe, pyannote and Ollama are not installed on Render.
+  Optional audio classification, optional MediaPipe face detection and the local LLM
+  review are unavailable there. Rule-based captions, titles and scoring still run.
+- The **Open folder** button only works in the local Windows app. On Render, use
+  **Download MP4** or **Download all (ZIP)** instead.
+- For persistent files, always-on processing or real background workers, the cheapest
+  Render option is a paid web service plan with a persistent disk. Check current
+  Render pricing before upgrading.
 
 ---
 

@@ -1,0 +1,49 @@
+# Render Blueprint for ClipForge AI
+# Two free web services: FastAPI backend + Next.js frontend.
+# No secrets are stored here. Only non-sensitive configuration is listed.
+services:
+  - type: web
+    name: clipforge-ai-backend
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: .
+    healthCheckPath: /api/health
+    buildCommand: 'pip install --no-cache-dir -r requirements-render.txt && python -c "import static_ffmpeg; static_ffmpeg.add_paths()" && python -c "from faster_whisper import WhisperModel; WhisperModel(\"tiny\", device=\"cpu\", compute_type=\"int8\", download_root=\"models/whisper\")"'
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: CLIPFORGE_STORAGE_DIR
+        value: /tmp/clipforge/storage
+      - key: CLIPFORGE_OUTPUT_DIR
+        value: /tmp/clipforge/output
+      - key: CLIPFORGE_TEMP_DIR
+        value: /tmp/clipforge/temp
+      - key: CLIPFORGE_DB
+        value: /tmp/clipforge/storage/clipforge.db
+      - key: CLIPFORGE_FRONTEND_URL
+        value: https://clipforge-ai-frontend.onrender.com
+      - key: CLIPFORGE_ALLOW_LOCAL_URLS
+        value: "0"
+      - key: CLIPFORGE_DEFAULT_WHISPER_MODEL
+        value: tiny
+      - key: CLIPFORGE_DEFAULT_PROCESSING_QUALITY
+        value: fast
+      - key: CLIPFORGE_DEFAULT_EXPORT_MODE
+        value: vertical_720
+
+  - type: web
+    name: clipforge-ai-frontend
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: frontend
+    healthCheckPath: /
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:render
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NEXT_PUBLIC_API_URL
+        value: https://clipforge-ai-backend.onrender.com

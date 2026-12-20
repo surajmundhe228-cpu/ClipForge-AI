@@ -28,11 +28,11 @@ export function friendlyFetchError(error: unknown): ApiError {
     return new ApiError("The request was cancelled.", { title: "Cancelled" });
   }
   return new ApiError(
-    "Could not reach the local ClipForge AI backend. Make sure the backend is running on port 8000.",
+    "Could not reach the ClipForge AI backend. The server may be waking up after a period of inactivity.",
     {
       code: "BACKEND_UNREACHABLE",
       title: "Backend is not reachable",
-      hint: "Run START_CLIPFORGE.bat again, or start the backend with: .venv\\Scripts\\python -m uvicorn backend.main:app --port 8000",
+      hint: "Wait about a minute and try again. Locally, run START_CLIPFORGE.bat again, or start the backend with: .venv\\Scripts\\python -m uvicorn backend.main:app --port 8000",
     },
   );
 }

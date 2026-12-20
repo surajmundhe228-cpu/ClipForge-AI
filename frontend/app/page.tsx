@@ -36,7 +36,7 @@ export default function DashboardPage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-violet-300" />
             </span>
-            Local AI video editing · Free · No account
+            AI video editing · Free · No account
           </div>
           <h1 className="mt-5 text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[58px]">
             <span className="gradient-text">Turn long videos into</span>
@@ -44,10 +44,10 @@ export default function DashboardPage() {
             <span className="gradient-text">clips people want to watch.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-zinc-400 sm:text-base">
-            ClipForge AI watches your video from beginning to end, finds the strongest moments, and edits them into vertical HD clips with animated captions. Everything runs on your own computer.
+            ClipForge AI watches your video from beginning to end, finds the strongest moments, and edits them into vertical HD clips with animated captions.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-500">
-            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-emerald-400/80" /> Private and offline</span>
+            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-emerald-400/80" /> No account needed</span>
             <span className="inline-flex items-center gap-1.5"><Cpu className="h-3.5 w-3.5 text-violet-300/80" /> CPU or GPU</span>
             <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-sky-300/80" /> 1080×1920 MP4</span>
           </div>

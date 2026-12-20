@@ -182,7 +182,7 @@ export function UploadPanel() {
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-white sm:text-xl">Create a new clip job</h2>
-            <p className="mt-1 text-sm text-zinc-400">Paste a public video link or upload a file. Processing starts on your computer.</p>
+            <p className="mt-1 text-sm text-zinc-400">Paste a public video link or upload a file. Processing runs on the ClipForge AI server.</p>
           </div>
           <div className="inline-flex w-fit rounded-xl border border-white/[0.08] bg-black/25 p-1">
             {([
@@ -324,7 +324,7 @@ export function UploadPanel() {
               {submitting ? (
                 <div className="mt-4">
                   <div className="mb-1.5 flex items-center justify-between text-xs text-zinc-300">
-                    <span>{uploadPercent >= 100 ? "Upload complete. Starting analysis…" : "Uploading video to local storage"}</span>
+                    <span>{uploadPercent >= 100 ? "Upload complete. Starting analysis…" : "Uploading video to the server"}</span>
                     <span className="font-semibold text-violet-200">{uploadPercent}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">

@@ -58,11 +58,31 @@ WHISPER_MODELS = ["tiny", "base", "small", "medium"]  # "large-v3" can also be t
 QUALITY_PRESETS = ["fast", "balanced", "quality"]
 DEVICE_OPTIONS = ["auto", "cpu", "cuda"]
 
+
+def _env_choice(name: str, allowed: set[str], fallback: str) -> str:
+    value = os.getenv(name, "").strip().lower()
+    return value if value in allowed else fallback
+
+
+# Defaults can be tuned per deployment (for example a smaller model on a
+# 512 MB host) without changing the code or exposing any secret.
+_DEFAULT_WHISPER_MODEL = _env_choice(
+    "CLIPFORGE_DEFAULT_WHISPER_MODEL",
+    set(WHISPER_MODELS) | {"large-v3", "large-v2", "distil-large-v3"},
+    "base",
+)
+_DEFAULT_PROCESSING_QUALITY = _env_choice(
+    "CLIPFORGE_DEFAULT_PROCESSING_QUALITY", set(QUALITY_PRESETS), "balanced"
+)
+_DEFAULT_EXPORT_MODE = _env_choice(
+    "CLIPFORGE_DEFAULT_EXPORT_MODE", set(EXPORT_MODES), "vertical_1080"
+)
+
 DEFAULT_SETTINGS = {
-    "whisper_model": "base",
+    "whisper_model": _DEFAULT_WHISPER_MODEL,
     "whisper_language": "auto",
     "compute_device": "auto",
-    "processing_quality": "balanced",
+    "processing_quality": _DEFAULT_PROCESSING_QUALITY,
     "max_clips": 4,
     "min_viral_score": 42.0,
     "min_duration": 12.0,
@@ -71,7 +91,7 @@ DEFAULT_SETTINGS = {
     "max_duration": 75.0,
     "subtitle_style": "bold_creator",
     "captions_enabled": True,
-    "export_mode": "vertical_1080",
+    "export_mode": _DEFAULT_EXPORT_MODE,
     "remove_silence": True,
     "silence_min_gap": 0.9,
     "zoom_effect": True,

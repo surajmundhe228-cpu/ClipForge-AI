@@ -3,9 +3,9 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "ClipForge AI — Turn long videos into short clips, locally",
+  title: "ClipForge AI — Turn long videos into short clips",
   description:
-    "ClipForge AI analyzes your video on your own computer, finds the strongest moments and edits them into vertical HD clips with animated captions.",
+    "ClipForge AI analyzes your video, finds the strongest moments and edits them into vertical HD clips with animated captions.",
 };
 
 export const viewport: Viewport = {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto w-full max-w-[1240px] px-4 pb-20 pt-7 sm:px-6 lg:px-8">{children}</main>
         <footer className="border-t border-white/[0.06] py-7">
           <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-2 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
-            <span>ClipForge AI · Runs locally on your computer · No account, no upload to a cloud</span>
+            <span>ClipForge AI · Free · No account required</span>
             <span>Heuristic scores rank moments. They do not guarantee virality.</span>
           </div>
         </footer>

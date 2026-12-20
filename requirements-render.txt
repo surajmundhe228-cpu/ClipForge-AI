@@ -1,0 +1,24 @@
+# ClipForge AI - Render deployment dependencies (CPU only, free-tier friendly)
+# The local requirements.txt also installs torch/torchvision for optional
+# features. Render's free instance has 512 MB RAM, so optional GPU/ML packages
+# are left out here. The core pipeline (Faster-Whisper, OpenCV, yt-dlp, FFmpeg)
+# is the same.
+
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.11.7
+python-multipart==0.0.36
+httpx==0.28.1
+requests==2.32.5
+
+# Speech to text
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+
+# Video / audio
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+static-ffmpeg==3.0
+yt-dlp==2026.12.12
+av==19.1.0
+tqdm==4.67.1

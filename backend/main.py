@@ -38,8 +38,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# CLIPFORGE_FRONTEND_URL may hold one origin or a comma-separated list
+# (for example the Render URL plus a custom domain).
+FRONTEND_ORIGINS = [origin.strip().rstrip("/") for origin in FRONTEND_URL.split(",") if origin.strip()]
 ALLOWED_ORIGINS = list({
-    "http://localhost:3000", "http://127.0.0.1:3000", FRONTEND_URL.rstrip("/"),
+    "http://localhost:3000", "http://127.0.0.1:3000", *FRONTEND_ORIGINS,
 })
 
 app.add_middleware(
