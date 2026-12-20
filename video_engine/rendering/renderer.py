@@ -179,7 +179,8 @@ def _build_command(
     else:
         raise RenderError("Could not build the audio path for this clip.")
 
-    filter_graph = "".join(parts)
+    # FFmpeg 5.x rejects a trailing semicolon as an empty filter chain.
+    filter_graph = "".join(parts).strip().rstrip(";")
     preset, crf = PRESETS.get(quality, PRESETS["balanced"])
     args: list[str] = []
     thread_limit = os.getenv("CLIPFORGE_FFMPEG_THREADS", "").strip()
