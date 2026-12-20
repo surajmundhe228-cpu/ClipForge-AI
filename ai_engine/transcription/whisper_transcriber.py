@@ -31,6 +31,21 @@ def _compute_type(device: str) -> str:
     return "float16" if device == "cuda" else "int8"
 
 
+def _cpu_threads() -> int:
+    """Limit CPU threads with CLIPFORGE_CPU_THREADS.
+
+    Small CPU quotas (for example Render's free 0.1 CPU) run faster and use
+    less memory with one thread instead of many competing threads.
+    """
+    raw = os.getenv("CLIPFORGE_CPU_THREADS", "").strip()
+    if raw:
+        try:
+            return max(1, min(64, int(raw)))
+        except ValueError:
+            pass
+    return max(1, min(8, (os.cpu_count() or 4)))
+
+
 def cuda_available() -> bool:
     try:
         import ctranslate2  # type: ignore
@@ -71,7 +86,7 @@ def _load_model(model_name: str, device: str):
                 device=device,
                 compute_type=_compute_type(device),
                 download_root=str(model_dir),
-                cpu_threads=max(1, min(8, (os.cpu_count() or 4))),
+                cpu_threads=_cpu_threads(),
                 num_workers=1,
             )
         except Exception as exc:  # noqa: BLE001

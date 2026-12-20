@@ -1,6 +1,7 @@
 """FFmpeg clip renderer: cut, tighten silence, crop/layout, captions, loudness and HD export."""
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
@@ -181,6 +182,9 @@ def _build_command(
     filter_graph = "".join(parts)
     preset, crf = PRESETS.get(quality, PRESETS["balanced"])
     args: list[str] = []
+    thread_limit = os.getenv("CLIPFORGE_FFMPEG_THREADS", "").strip()
+    if thread_limit.isdigit() and int(thread_limit) > 0:
+        args += ["-filter_complex_threads", thread_limit]
     if clip_start > 0.002:
         args += ["-ss", f"{clip_start:.3f}"]
     args += ["-t", f"{clip_duration + 0.35:.3f}", "-i", str(source_path)]
@@ -192,8 +196,10 @@ def _build_command(
         "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p", "-profile:v", "high",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart", "-max_muxing_queue_size", "2048",
-        str(output_path),
     ]
+    if thread_limit.isdigit() and int(thread_limit) > 0:
+        args += ["-threads", thread_limit]
+    args.append(str(output_path))
     return args, zoom_used
 
 
