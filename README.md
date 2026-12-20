@@ -427,6 +427,29 @@ environment variables:
 comma-separated list if you connect one. `NEXT_PUBLIC_API_URL` is read when the
 frontend is built, so change it and redeploy the frontend if the backend URL changes.
 
+### Tested on Render
+
+The deployed free-tier services were tested end to end with
+`tests/fixtures/demo_clip_source.mp4` (74 seconds, 1280x720):
+
+- Upload, job creation and polling completed with the defaults (`tiny`, `fast`,
+  `vertical_720`, one clip). The captions-ON job took about 2.5 minutes and produced a
+  720x1280 MP4 clip (15.1 seconds, 0.97 MB) with burned-in captions.
+- **Captions OFF** via Regenerate reused cached analysis and produced a 720x1280 MP4
+  clip (12.25 seconds, 0.67 MB) with no burned-in captions. The clip transcript was
+  still present.
+- Clip streaming returned HTTP 206 for Range requests. Clip download returned HTTP 200
+  with a valid H.264/AAC MP4. ZIP download returned HTTP 200 with the MP4 and
+  `clip_details.txt`.
+- The deployed results page loaded in a browser, fetched the job from the backend and
+  streamed the clip.
+- The browser warning about the local LLM is expected on Render: titles, scores and
+  captions fall back to rule-based analysis. **Open folder** had no visible effect on
+  Render; use **Download MP4** or **Download all (ZIP)**.
+
+These results are from one small synthetic fixture. Longer, larger or higher-resolution
+videos use more memory and CPU time on the free instance.
+
 ### Render free-tier limits
 
 Free Render services have 0.1 CPU, 512 MB RAM and a filesystem that resets on every
