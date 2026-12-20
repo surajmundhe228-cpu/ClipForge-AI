@@ -415,6 +415,7 @@ environment variables:
 | `CLIPFORGE_DEFAULT_WHISPER_MODEL` | Backend | `tiny` |
 | `CLIPFORGE_DEFAULT_PROCESSING_QUALITY` | Backend | `fast` |
 | `CLIPFORGE_DEFAULT_EXPORT_MODE` | Backend | `vertical_720` |
+| `CLIPFORGE_DEFAULT_COMPUTE_DEVICE` | Backend | `cpu` |
 | `CLIPFORGE_CPU_THREADS` | Backend | `1` (Faster-Whisper CPU threads) |
 | `CLIPFORGE_FFMPEG_THREADS` | Backend | `1` (FFmpeg render threads) |
 | `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS` | Backend | `1` |

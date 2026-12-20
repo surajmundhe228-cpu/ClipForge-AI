@@ -77,11 +77,14 @@ _DEFAULT_PROCESSING_QUALITY = _env_choice(
 _DEFAULT_EXPORT_MODE = _env_choice(
     "CLIPFORGE_DEFAULT_EXPORT_MODE", set(EXPORT_MODES), "vertical_1080"
 )
+_DEFAULT_COMPUTE_DEVICE = _env_choice(
+    "CLIPFORGE_DEFAULT_COMPUTE_DEVICE", set(DEVICE_OPTIONS), "auto"
+)
 
 DEFAULT_SETTINGS = {
     "whisper_model": _DEFAULT_WHISPER_MODEL,
     "whisper_language": "auto",
-    "compute_device": "auto",
+    "compute_device": _DEFAULT_COMPUTE_DEVICE,
     "processing_quality": _DEFAULT_PROCESSING_QUALITY,
     "max_clips": 4,
     "min_viral_score": 42.0,

@@ -200,9 +200,9 @@ def _segment_to_dict(seg, read_start: float, core_start: float, core_end: float,
 
 
 def _transcribe_with_fallback(model_name: str, device: str, try_cuda: bool) -> tuple[object, str]:
-    """Load a model, trying CUDA first when possible, and return (model, actual_device)."""
+    """Load a model, trying CUDA only when the resolved device is CUDA."""
     global _cuda_broken
-    if try_cuda and not _cuda_broken:
+    if device == "cuda" and try_cuda and not _cuda_broken:
         try:
             return _load_model(model_name, "cuda"), "cuda"
         except ModelUnavailableError:

@@ -31,6 +31,8 @@ services:
         value: fast
       - key: CLIPFORGE_DEFAULT_EXPORT_MODE
         value: vertical_720
+      - key: CLIPFORGE_DEFAULT_COMPUTE_DEVICE
+        value: cpu
       - key: CLIPFORGE_CPU_THREADS
         value: "1"
       - key: CLIPFORGE_FFMPEG_THREADS
