@@ -46,4 +46,4 @@ services:
       - key: NODE_VERSION
         value: 22.19.0
       - key: NEXT_PUBLIC_API_URL
-        value: https://clipforge-ai-backend.onrender.com
+        value: https://clipforge-ai-backend-a1q4.onrender.com

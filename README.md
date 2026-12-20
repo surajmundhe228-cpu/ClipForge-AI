@@ -377,8 +377,8 @@ a Next.js frontend and a FastAPI backend. The local Windows setup above stays th
 same; Render uses its own configuration files.
 
 - **Frontend:** <https://clipforge-ai-frontend.onrender.com>
-- **Backend:** <https://clipforge-ai-backend.onrender.com>
-- **Backend health check:** <https://clipforge-ai-backend.onrender.com/api/health>
+- **Backend:** <https://clipforge-ai-backend-a1q4.onrender.com>
+- **Backend health check:** <https://clipforge-ai-backend-a1q4.onrender.com/api/health>
 
 ### Files used for Render
 
@@ -415,7 +415,7 @@ environment variables:
 | `CLIPFORGE_DEFAULT_WHISPER_MODEL` | Backend | `tiny` |
 | `CLIPFORGE_DEFAULT_PROCESSING_QUALITY` | Backend | `fast` |
 | `CLIPFORGE_DEFAULT_EXPORT_MODE` | Backend | `vertical_720` |
-| `NEXT_PUBLIC_API_URL` | Frontend | `https://clipforge-ai-backend.onrender.com` |
+| `NEXT_PUBLIC_API_URL` | Frontend | `https://clipforge-ai-backend-a1q4.onrender.com` |
 | `NODE_VERSION` | Frontend | `22.19.0` |
 
 `CLIPFORGE_FRONTEND_URL` controls CORS on the backend. Add a custom domain to the
