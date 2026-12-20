@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gc
+import logging
 import os
 import threading
 import time
@@ -16,6 +17,8 @@ from ai_engine.transcription.segments import merge_word_timestamps
 from backend.core.config import MODELS_DIR
 from backend.core.errors import ModelUnavailableError, TranscriptionError
 
+logger = logging.getLogger("clipforge.transcription")
+
 SAMPLE_RATE = 16000
 CHUNK_SECONDS = {"fast": 600.0, "balanced": 480.0, "quality": 300.0}
 BEAM_SIZE = {"fast": 2, "balanced": 5, "quality": 5}
@@ -29,6 +32,17 @@ _cuda_broken = False
 
 def _compute_type(device: str) -> str:
     return "float16" if device == "cuda" else "int8"
+
+
+def _rss_mb() -> float:
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("VmRSS:"):
+                    return round(int(line.split()[1]) / 1024.0, 1)
+    except OSError:
+        pass
+    return 0.0
 
 
 def _cpu_threads() -> int:
@@ -70,6 +84,7 @@ def _load_model(model_name: str, device: str):
     with _model_lock:
         if key in _model_cache:
             return _model_cache[key]
+        logger.info("Importing faster-whisper (RSS %.1f MB)", _rss_mb())
         try:
             from faster_whisper import WhisperModel  # type: ignore
         except Exception as exc:  # noqa: BLE001
@@ -80,6 +95,11 @@ def _load_model(model_name: str, device: str):
             ) from exc
         model_dir = MODELS_DIR / "whisper"
         model_dir.mkdir(parents=True, exist_ok=True)
+        logger.info(
+            "Loading Whisper model '%s' on %s (threads=%d, cpu_count=%s, RSS %.1f MB)",
+            model_name, device, _cpu_threads(), os.cpu_count(), _rss_mb(),
+        )
+        load_started = time.time()
         try:
             model = WhisperModel(
                 model_name,
@@ -103,6 +123,7 @@ def _load_model(model_name: str, device: str):
             raise ModelUnavailableError(
                 f"The Whisper model '{model_name}' could not be loaded.", details=str(exc)
             ) from exc
+        logger.info("Whisper model '%s' loaded in %.2fs (RSS %.1f MB)", model_name, time.time() - load_started, _rss_mb())
         _model_cache[key] = model
         return model
 
