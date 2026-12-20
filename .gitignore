@@ -52,14 +52,14 @@ token.json
 npm-debug.log*
 
 # Local runtime data: uploads, private videos, rendered clips, cache and database
-storage/
-output/
-temp/
-logs/
+/storage/
+/output/
+/temp/
+/logs/
 *.log
 
-# Downloaded AI models and model caches
-models/
+# Downloaded AI models and model caches (root folder only; backend/models is source code)
+/models/
 *.gguf
 *.safetensors
 *.bin
