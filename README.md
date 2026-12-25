@@ -5,7 +5,7 @@
 AI-powered video clipping platform that automatically finds
 engaging moments and converts them into vertical short-form videos.
 
-🚀 **[Live Demo](https://dated-zinc-sail-missed.trycloudflare.com/)**
+🚀 **[Live Demo](https://clipforge-ai-frontend.onrender.com/)**
 
 📂 **[Source Code](https://github.com/surajmundhe228-cpu/ClipForge-AI)**
 
