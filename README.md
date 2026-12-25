@@ -1,5 +1,14 @@
 # ClipForge AI
 
+# ClipForge AI
+
+AI-powered video clipping platform that automatically finds
+engaging moments and converts them into vertical short-form videos.
+
+🚀 **[Live Demo](https://dated-zinc-sail-missed.trycloudflare.com/)**
+
+📂 **[Source Code](https://github.com/surajmundhe228-cpu/ClipForge-AI)**
+
 ClipForge AI is a local, free, no-login web app that turns long videos into short,
 shareable clips. It analyzes the whole video on your own computer, finds strong moments,
 and edits them into vertical or landscape MP4 clips with optional animated captions.
